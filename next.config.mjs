@@ -15,6 +15,8 @@ const LEGACY_CUT_VISUALS = ["steampunk-mobile-fortress", "tri-delta-sundial"];
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Don't let `next dev` write an AGENTS.md into the repo.
+  agentRules: false,
   async redirects() {
     // Old deep links were ?project=<slug>. Next passes the query through, so
     // these land on e.g. /installations/futerra?project=futerra; the page
