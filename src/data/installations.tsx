@@ -1,3 +1,4 @@
+import React from "react";
 import Link from "next/link";
 import {
     faBook,
@@ -6,16 +7,55 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import type { ShowcaseItem } from "@/components/Showcase/Showcase";
 
-// Shared context for the three pieces from the Poet's Shack installation.
-const POETS_SHACK_INTRO = (
-    <p>
-        The <em>Gathering at the Poet's Shack</em> was an immersive interactive
-        installation held at Miami University's campus in Bishop Woods on
-        November 16th, 2020. The installation was a capstone project for the
-        Interactive Media Studies program, and was created by a team of students
-        in collaboration with faculty and other departments.
-    </p>
-);
+// The pieces of the Poet's Shack installation. Each entry's body opens with
+// the shared intro and links to the others.
+const POETS_SHACK_PIECES = [
+    {
+        slug: "shack-video",
+        href: "/installations/shack-video",
+        label: "Shack Video",
+    },
+    {
+        slug: "poem-visualizer",
+        href: "/installations/poem-visualizer",
+        label: "Poem Visualizer",
+    },
+    {
+        slug: "upham-arch-interactive-projection",
+        href: "/installations/upham-arch-interactive-projection",
+        label: "Upham Arch projection",
+    },
+    {
+        slug: "poets-shack-web-app",
+        href: "/apps/poets-shack-web-app",
+        label: "web app",
+    },
+];
+
+const poetsShackIntro = (currentSlug: string) => {
+    const others = POETS_SHACK_PIECES.filter((p) => p.slug !== currentSlug);
+    return (
+        <p>
+            The <em>Gathering at the Poet's Shack</em> was an immersive
+            interactive installation held at Miami University's campus in Bishop
+            Woods on November 16th, 2020. The installation was a capstone
+            project for the Interactive Media Studies program, and was created
+            by a team of students in collaboration with faculty and other
+            departments. Its other pieces were the{" "}
+            {others.map((p, i) => (
+                <React.Fragment key={p.slug}>
+                    {i > 0
+                        ? i === others.length - 1
+                            ? ", and the "
+                            : ", the "
+                        : null}
+                    <Link href={p.href}>{p.label}</Link>
+                </React.Fragment>
+            ))}
+            .
+        </p>
+    );
+};
 
 export const INSTALLATION_ITEMS: ShowcaseItem[] = [
     {
@@ -191,7 +231,7 @@ export const INSTALLATION_ITEMS: ShowcaseItem[] = [
         },
         body: (
             <>
-                {POETS_SHACK_INTRO}
+                {poetsShackIntro("shack-video")}
                 <p>
                     The centerpiece was the <em>Shack Video</em>, which was
                     projected onto a 10-foot high screen in the shape of a
@@ -231,7 +271,7 @@ export const INSTALLATION_ITEMS: ShowcaseItem[] = [
         },
         body: (
             <>
-                {POETS_SHACK_INTRO}
+                {poetsShackIntro("poem-visualizer")}
                 <p>
                     The <em>Poem Visualizer</em> was an accompanying projection
                     piece that displayed live poetry entered into the Poet's
@@ -274,7 +314,7 @@ export const INSTALLATION_ITEMS: ShowcaseItem[] = [
         },
         body: (
             <>
-                {POETS_SHACK_INTRO}
+                {poetsShackIntro("upham-arch-interactive-projection")}
                 <p>
                     The <em>Upham Arch Interactive Projection</em> was an
                     accompanying projection piece, which transformed the

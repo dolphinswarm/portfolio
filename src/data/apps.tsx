@@ -39,7 +39,13 @@ export const APPS_ITEMS: ShowcaseItem[] = [
                     <Link href="/installations/poem-visualizer">
                         Poem Visualizer
                     </Link>{" "}
-                    projection.
+                    projection. The installation's other pieces were the{" "}
+                    <Link href="/installations/shack-video">Shack Video</Link>{" "}
+                    and the{" "}
+                    <Link href="/installations/upham-arch-interactive-projection">
+                        Upham Arch projection
+                    </Link>
+                    .
                 </p>
                 <p>
                     The site also featured a QR code scanner that played

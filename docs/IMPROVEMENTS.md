@@ -2,6 +2,8 @@
 
 Action items from the site review on 2026-10-19. Check items off as they land.
 
+**Open tasks are tracked in Todoist** (👨‍💻 Professional, the 💻 tasks; video and bio tasks are under 📣 Social Media). This file keeps the decisions and the reasons behind them. Last synced with Todoist on 2026-12-20.
+
 Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 
 ---
@@ -58,7 +60,7 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
     - `public/threejs/Poliigon_StoneQuartzite_8060.mtlx` and `_Displacement.tiff`
 - [x] **S** Self-host the HDR used by `<Environment preset="city">` ([Base.tsx:339](../src/components/3D/Base.tsx#L339)). It currently downloads from a third-party CDN at runtime. (Done: `public/threejs/potsdamer_platz_1k.hdr`, 1.5 MB, same file the preset loads.)
 - [x] ~~**L** Move video out of git.~~ Decided against a CDN (2026-10-20). After re-encoding, the ~670 MB of video should drop to roughly 100 MB with every file well under GitHub's 100 MB limit, which the static host can serve fine. Full-length videos go on YouTube/Vimeo instead (see Video hosting in Phase 3), so the site only hosts short clips.
-- [ ] **S** (Optional, later) Shrink `.git` (~980 MB) by purging the old video blobs with `git filter-repo`. This only affects clone size, and it requires a force-push, so only do it if it becomes a problem.
+- [x] ~~**S** (Optional, later) Shrink `.git`~~ Dropped (2026-12-20): only worth it if clone size becomes a real problem. Shrink `.git` (~980 MB) by purging the old video blobs with `git filter-repo`. This only affects clone size, and it requires a force-push, so only do it if it becomes a problem.
 
 ---
 
@@ -85,10 +87,12 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 
 #### Grad school candidates (reviewed 2026-11-03)
 
-- [ ] **S** Squirrel Census (ATLS 5660 week 6) runs on a Google Maps 3D Tiles trial that will expire. Screen-record it while it still works; the TV screen only needs the video. Could go in Apps as a video-only entry.
+- [ ] **S** Squirrel Census (ATLS 5660 week 6) runs on a Google Maps 3D Tiles trial that will expire and is expensive to keep running. Move it off 3D Tiles first, then record it for the TV screen. Optional: Apps already has its 3 projects.
 - [ ] Marble Clock (ATLS 5660 week 3) and Simple Reverb VST3 (week 7): Apps candidates. The clock needs a screen recording.
 - [ ] Hot Dog Bar (ATLS 5430 week 9): if it's built at the Whaaat!? Festival, photograph it running. That would go in Installations.
 - [ ] ATLS 5430 final project: possible first piece for a future Design section.
+- [ ] Banjo projection (Creative Code final, 2026-12-11): strong Installations candidate. Record good video of it while the rig still exists.
+- [ ] Fall 2026 review (added 2026-12-20): go through all of the above, decide what goes on the site, and fold in the "move projects out of the Creative Code repo" question.
 - [x] **L** Give each project its own URL (`/installations/<slug>`, `/xr-games/<slug>`, `/apps/<slug>`, `/music/<slug>`) instead of `?project=slug`. Each section is one optional catch-all page built statically for every project, so link previews and crawlers get that project's title, description, and canonical URL. Picking a project does a shallow URL replace; the Showcase doesn't remount. The sitemap is now generated from the project data.
     - [x] **M** Write a real `description` for each project (the field exists on `ShowcaseItem`). Until then it's built from subtitle, year, and tags, which reads flat for some items (e.g. music: "dolphinswarm (2025). Folk, Indie."). (Done 2026-11-03, in the site's first-person voice.)
     - [x] **M** Per-project Open Graph images (1200×630). Every project page still shares the site-wide `og-image.jpg`. (Done 2026-11-03: `scripts/make-og-images.mjs` writes `public/og/<section>/<slug>.jpg` from each project's video frame or image. Rerun it after adding a project.)
@@ -103,7 +107,7 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
     - process shots: Unreal scenes, projection mapping, on-site setup
     - photos of people experiencing it
 - [ ] **M** Same treatment for With/in (Night Lights Denver). **(Brad: gather material)**
-- [ ] **M** Merge the three Poet's Shack items into one case study, or at least stop repeating the same intro paragraph three times (`POETS_SHACK_INTRO` in [installations.tsx](../src/data/installations.tsx)). **On hold (2026-11-03):** combining would make one Installations case study (overview + Shack Video, Poem Visualizer and web app as one pipeline, Upham Arch) with a media switcher and redirects from the old URLs, and Apps would need Marble Clock or Reverb to stay at 3. The lighter option is to keep the entries and cross-link them.
+- [x] **M** Merge the three Poet's Shack items into one case study, or at least stop repeating the same intro paragraph three times. **Decided 2026-12-20: lighter option.** Entries stay separate; the shared intro (`poetsShackIntro` in [installations.tsx](../src/data/installations.tsx)) now links each piece to the others, and the web app links back. Titles weren't changed because every subtitle already names the Poet's Shack. Earlier note (2026-11-03): combining would make one Installations case study (overview + Shack Video, Poem Visualizer and web app as one pipeline, Upham Arch) with a media switcher and redirects from the old URLs, and Apps would need Marble Clock or Reverb to stay at 3. The lighter option is to keep the entries and cross-link them.
 
 ### Code page
 
@@ -111,7 +115,7 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 
 ### About page
 
-- [ ] **S** Replace `public/resume.pdf` with a PDF of the regular resume once it has the CU Boulder line. The current PDF has no grad school. **(Brad)**
+- [x] **S** Replace `public/resume.pdf` with a PDF of the regular resume once it has the CU Boulder line. (Done 2026-11-18: one-page November 2026 resume.)
 - [x] **M** Add a project or description for the XR Studios Creative Technologist role, your most relevant job. If it's under NDA, describe the kind of work rather than specific shows. (Done 2026-11-03 from the Extended Resume. Also added the missing ETBD Research Assistant / VR Developer role and CU Boulder ATLAS grad school.)
 - [x] **S** Give each role one or two lines on impact.
 - [x] **S** Trim the awards block to one line. (Summa cum laude, University Honors w/ Distinction, Outstanding Senior in Emerging Technology.)
@@ -151,9 +155,13 @@ Checked every sitemap page plus `/bork` (39 pages) in headless Edge at phone (39
 - [x] **S** Project thumbs read title and subtitle run together, and said the title twice (image alt).
 - [x] **S** Added a "Skip to content" link.
 - [x] **S** With reduced motion on, the camera no longer follows the pointer and cuts between views instead of gliding.
-- [ ] **M** Check on real phones (iOS Safari, Android Chrome): safe areas, the URL bar resizing `dvh`, touch scrolling in the panel. **(Brad)**
+- [x] **M** Phones: the project panel is now a bottom sheet (2026-11-18), and the site is dark-only regardless of OS appearance.
+- [ ] **M** Check on real phones (iOS Safari, Android Chrome): safe areas, the URL bar resizing `dvh`, touch scrolling in the panel, and the bottom sheet, which landed after the sweep above. **(Brad)**
 - [ ] **M** Screen reader pass with NVDA (free on Windows) on Home, About, and a project page.
 - [ ] **S** Contrast of text over the 3D scene can't be measured automatically; check by eye, especially project panels over bright videos.
+- [x] **S** Reduced motion: scene videos start on a still frame, with a Play/Pause button on every project video. Decided 2026-12-20: the button stays for everyone, since it's what covers WCAG 2.2.2 (moving content longer than 5 s), not only reduced-motion visitors.
+- [x] **S** Homepage reel Play/Pause button, for everyone for the same reason (2026-12-20). Before this, reduced-motion visitors saw a still frame with no way to play it.
+- [x] ~~**S** Music page audio bars hold still with reduced motion.~~ Decided against (2026-12-20): the visitor started the music, and the background already stops.
 
 ## Phase 4: Ongoing SEO and outreach
 
@@ -161,6 +169,10 @@ Checked every sitemap page plus `/bork` (39 pages) in headless Edge at phone (39
 - [ ] **S** Work target phrases into visible text: "creative technologist Denver", "projection mapping", "immersive installation".
 - [x] ~~**S** Ask &FRIENDS Studio, the Denver Theatre District artist page, and BLINK to link to your site.~~ Decided against (2026-11-03).
 - [ ] **S** Put the site URL in your GitHub, LinkedIn, YouTube, SoundCloud and Instagram bios. Checked 2026-11-03: GitHub has it; the Instagram bio links only to SoundCloud; YouTube, SoundCloud, and LinkedIn need a manual look. **(Brad)**
+
+### Upkeep
+- [ ] **S** Generate `public/llms.txt` from the project data, like the sitemap and OG images. It's hand-written now, so it drifts whenever a project is added.
+- [ ] **S** Quarterly dependency check (`npm audit`, Next.js patch releases). The 2026-11-18 Next.js security upgrade was a one-off.
 
 ### Code refactors (when touching these files)
 - [ ] **M** Refactor the effects flagged by `react-hooks/set-state-in-effect` (Base, BackgroundScreen, Screen, Showcase) and `preserve-manual-memoization` (ProceduralScreenMaterial), then set both rules back to errors in `eslint.config.mjs`. Downgraded to warnings when `eslint-config-next` 16.4 made them errors. The music page warning is fixed (dead `activeSlug` state). The rest are texture/video loaders in the 3D scene and the Showcase; refactor them while watching the screen, since a mistake shows up as a blank or flickering TV.

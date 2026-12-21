@@ -1,0 +1,59 @@
+/* Play/Pause for the homepage reel, in the bottom-right corner over the scene.
+   Matches the Showcase's .control buttons. */
+.toggle {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + var(--safe-area-bottom));
+    z-index: 50;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    appearance: none;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: inherit;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    opacity: 0.92;
+    transition:
+        transform 120ms ease,
+        background 120ms ease,
+        opacity 120ms ease;
+}
+
+.toggle:hover {
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 1;
+}
+
+.toggle:active {
+    transform: translateY(0.5px);
+}
+
+.toggle:focus-visible {
+    outline: 2px solid rgba(79, 209, 255, 0.75);
+    outline-offset: 2px;
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Phones: sit above the bottom nav. */
+@media (max-width: 768px) {
+    .toggle {
+        right: 14px;
+        bottom: calc(
+            var(--mobile-nav-height, 60px) + var(--safe-area-bottom) + 14px
+        );
+    }
+}
