@@ -130,7 +130,9 @@
 }
 
 .detail {
-    background: rgba(0, 0, 0, 0.55);
+    /* Opaque enough to read over a bright video even where the blur doesn't
+       apply (it was off on Android Chrome in testing). */
+    background: rgba(0, 0, 0, 0.8);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 18px;
     padding: 18px 18px;
@@ -380,6 +382,45 @@
 
 .carouselInner:active {
     cursor: grabbing;
+}
+
+/* Fade whichever edge has more thumbs past it (attributes set in Showcase.tsx). */
+.carouselInner[data-more-start],
+.carouselInner[data-more-end] {
+    --fade-start: 0px;
+    --fade-end: 0px;
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--fade-start),
+        #000 calc(100% - var(--fade-end)),
+        transparent
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--fade-start),
+        #000 calc(100% - var(--fade-end)),
+        transparent
+    );
+}
+
+.carouselInner[data-more-start] {
+    --fade-start: var(--carousel-fade, 56px);
+}
+
+.carouselInner[data-more-end] {
+    --fade-end: var(--carousel-fade, 56px);
+}
+
+/* A mask stops the thumbs' backdrop blur from reaching the scene behind, so
+   make up for it with a darker card. Phones aren't affected: their carousel
+   bar has its own background. */
+@media (min-width: 769px) {
+    .carouselInner[data-more-start] .thumb,
+    .carouselInner[data-more-end] .thumb {
+        background: rgba(0, 0, 0, 0.62);
+    }
 }
 
 .carouselInner::-webkit-scrollbar {
@@ -739,6 +780,7 @@
     }
 
     .carouselInner {
+        --carousel-fade: 32px;
         gap: 8px;
         padding: 4px;
         scroll-padding-inline: 8px;

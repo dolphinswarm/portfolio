@@ -511,6 +511,42 @@ export const Showcase = ({
         [router, basePath, prefersReducedMotion],
     );
 
+    // Mark which ends of the carousel have more thumbs past them, so the CSS
+    // can fade that edge as a "keeps going" cue. Set as attributes rather
+    // than state: it changes on every scroll and only the CSS reads it.
+    // Also lets a mouse wheel scroll the row sideways, since mouse users
+    // otherwise have to discover drag or shift+wheel.
+    React.useEffect(() => {
+        const el = carouselRef.current;
+        if (!el) return;
+
+        const update = () => {
+            const max = el.scrollWidth - el.clientWidth;
+            el.toggleAttribute("data-more-start", el.scrollLeft > 2);
+            el.toggleAttribute("data-more-end", el.scrollLeft < max - 2);
+        };
+
+        const onWheel = (e: WheelEvent) => {
+            // Pinch-zoom, sideways trackpad swipes and rows that fit are left alone.
+            if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+            if (el.scrollWidth <= el.clientWidth) return;
+            e.preventDefault();
+            // Firefox can report the wheel in lines instead of pixels.
+            el.scrollLeft += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        };
+
+        update();
+        el.addEventListener("scroll", update, { passive: true });
+        el.addEventListener("wheel", onWheel, { passive: false });
+        const resizeObserver = new ResizeObserver(update);
+        resizeObserver.observe(el);
+        return () => {
+            el.removeEventListener("scroll", update);
+            el.removeEventListener("wheel", onWheel);
+            resizeObserver.disconnect();
+        };
+    }, [items]);
+
     // A deep link can select an item that starts scrolled out of the carousel
     // (e.g. /music/heist), so bring it into view on load and whenever a real
     // navigation changes the selection.
