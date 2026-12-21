@@ -1,5 +1,5 @@
 import { Header } from "./Header";
-import { Base3DScene } from "./3D/Base";
+import { SceneWithFallback } from "./3D/SceneWithFallback";
 import { useGetRouterSceneProps } from "@/hooks/useGetRouterSceneProps";
 import { useSceneVideo } from "@/context/SceneVideoContext";
 import { useKonamiCode } from "@/hooks/useKonamiCode";
@@ -23,7 +23,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             <Header />
             <main id="main-content" tabIndex={-1} className={styles.main}>
                 {children}
-                <Base3DScene
+                <SceneWithFallback
                     {...sceneProps}
                     media={mediaOverride ?? sceneProps.media}
                 />

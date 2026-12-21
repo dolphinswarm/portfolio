@@ -161,6 +161,10 @@ Checked every sitemap page plus `/bork` (39 pages) in headless Edge at phone (39
 - [ ] **S** Contrast of text over the 3D scene can't be measured automatically; check by eye, especially project panels over bright videos.
 - [x] **S** Reduced motion: scene videos start on a still frame, with a Play/Pause button on every project video. Decided 2026-12-20: the button stays for everyone, since it's what covers WCAG 2.2.2 (moving content longer than 5 s), not only reduced-motion visitors.
 - [x] **S** Homepage reel Play/Pause button, for everyone for the same reason (2026-12-20). Before this, reduced-motion visitors saw a still frame with no way to play it.
+- [x] **M** Fallback when the 3D scene can't run (2026-12-20): no WebGL 2, WebGL only in software, or the scene throwing. The page sits on a dimmed still of the scene and whatever the TV would show plays in a plain player behind the panels, following the same Play/Pause and audio buttons. Tested in Edge with 3D turned off. ([SceneWithFallback.tsx](../src/components/3D/SceneWithFallback.tsx))
+- [x] **S** Custom 404 page ("No signal") linking back to every section (2026-12-20).
+- [x] **S** Project panel background 55% → 80% black, and the gallery fades the edge that has more thumbs (2026-12-20). The backdrop blur wasn't applying on Android Chrome.
+- [ ] **S** Vercel Web Analytics: code is in `_app.tsx`; it needs enabling in the Vercel dashboard. **(Brad)**
 - [x] ~~**S** Music page audio bars hold still with reduced motion.~~ Decided against (2026-12-20): the visitor started the music, and the background already stops.
 
 ## Phase 4: Ongoing SEO and outreach

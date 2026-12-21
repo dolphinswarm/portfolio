@@ -1,0 +1,76 @@
+/* The 404 card, centered over the scene. Matches the Showcase panels. */
+.card {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    width: min(440px, calc(100vw - 32px));
+    padding: 24px;
+
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: rgba(255, 255, 255, 0.92);
+    text-align: center;
+}
+
+/* Center the site-wide accent line under headings to match the card. */
+.title::after {
+    margin-inline: auto;
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-handwritten, cursive);
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+}
+
+.text {
+    margin: 12px 0 18px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.links a {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: inherit;
+    text-decoration: none;
+    transition: background 120ms ease;
+}
+
+.links a:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.links a:focus-visible {
+    outline: 2px solid rgba(79, 209, 255, 0.75);
+    outline-offset: 2px;
+}
+
+/* Phones: stay clear of the bottom nav. */
+@media (max-width: 768px) {
+    .card {
+        top: calc(50% - var(--mobile-nav-height, 60px) / 2);
+    }
+}

@@ -1,0 +1,43 @@
+/* Shown instead of the 3D scene when WebGL isn't available or the scene
+   crashes. Sits where the canvas would: behind everything. */
+.fallback {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #05060b;
+    overflow: hidden;
+}
+
+/* A dimmed still of the scene, so the page doesn't sit on flat black. */
+.fallback::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/og-image.jpg") center / cover no-repeat;
+    opacity: 0.35;
+    filter: blur(6px);
+    transform: scale(1.05);
+}
+
+/* Whatever the TV would show, under the header and anchored to the top so
+   the project panel covers as little of it as possible. */
+.media {
+    position: absolute;
+    top: calc(var(--header-height) + 16px);
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: calc(100% - 32px);
+    height: calc(100% - var(--header-height) - 32px);
+    object-fit: contain;
+    object-position: top center;
+}
+
+@media (max-width: 768px) {
+    .media {
+        left: 0;
+        right: 0;
+        width: 100%;
+        top: calc(var(--header-height) + 8px);
+    }
+}
